@@ -16,8 +16,6 @@ fetch(configUrl)
     stripe = Stripe(data.publicKey);
   });
 
-// const stripe = Stripe("pk_test_oKhSR5nslBRnBZpjO6KuzZeX");
-
 
 // Get the cookie value
 
