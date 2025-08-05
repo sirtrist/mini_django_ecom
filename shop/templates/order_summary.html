@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+    <section class="cart-section">
+      <div class="cart-title-page">
+        <h2 class="wide-xl">your cart</h2>
+      </div>
+      <div class="cart-container">
+          <div class="info-cart btm-border">
+            <div class="cart-title">
+              <span class="normal-s">title</span>
+            </div>
+            <div class="cart-price">
+              <span class="normal-s">price</span>
+            </div>
+            <div class="cart-quantity">
+              <span class="normal-s">quantity</span>
+            </div>
+            <div class="cart-quantity-price">
+              <span class="normal-s">total</span>
+            </div>
+          </div>
+
+
+
+          {% for order_item in object.items.all %}
+          
+          <div class="cart-row btm-border">
+              <div class="card-img-container">
+                  <img class="cart-img" src="https://placeholderimage.eu/api/monument/id/1/800/600" alt="">
+            </div>
+            <div class="cart-title">
+                <h4 class="normal-m">{{ order_item.item.title }}</h4>
+            </div>
+            <div class="cart-price">
+              <span class="normal-m">{{ order_item.item.price }}</span>
+              <span class="normal-m">€</span>
+            </div>
+            <div class="cart-quantity">
+                <a class="rm-links normal-m" href="{% url 'remove-single-item-from-cart' order_item.item.slug %}"><i>  -  </i></a>
+                <span class="normal-m">{{ order_item.quantity }}</span>
+                <a class="rm-links normal-m" href="{% url 'add-to-cart' order_item.item.slug %}"><i>  +  </i></a>
+            </div>
+
+            {% if order_item.item.discount_price %}
+            <div class="cart-quantity-price">
+              <span class="normal-m">{{ order_item.get_total_discount_item_price }}</span>
+              <span class="normal-m">€</span>
+            </div>
+            <div class="cart-saving normal-s">
+                <span>saving {{ order_item.get_amount_saved }}€</span>
+            </div>
+            {% else %}
+            <div class="cart-quantity-price">
+                <span class="normal-m">{{ order_item.get_total_item_price }}</span>
+                <span class="normal-m">€</span>
+            </div>
+            <div class="cart-saving normal-s">
+            </div>
+            {% endif %}
+
+            <div class="cart-rm">
+                <a href="{% url 'remove-from-cart' order_item.item.slug %}"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="0 0 24 24" width="100%" fill="#000000"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg></a>
+            </div>
+            <!-- <hr style="width: 100%; height: 1px; align-self: center ;"> -->
+        </div>
+        
+        {% endfor %}
+
+        {% if object.get_total %}
+          <div class="cart-row total-container">
+            <div class="total-txt">
+              <span class="normal-m">total :</span>
+            </div>
+            <div class="total-price">
+              <span class="normal-m">{{ object.get_total }}</span>
+              <span class="normal-m">€</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="cart-shop-btn-container">
+            <div class="cart-shop-btn">
+                <a class="btn btn-mid white wide-m rm-links" href="{% url 'home' %}">back to shop</a>
+            </div>
+            <div class="cart-checkout-btn">
+                <a class="btn btn-mid purpel wide-m rm-links" href="{% url 'checkout' %}">proceed to checkout</a>
+            </div>
+        </div>
+        {% endif %}
+      </section>
+  </main>
+
+
+{% endblock content %}

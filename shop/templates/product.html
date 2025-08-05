@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+  <section class="product-section">
+      <div class="product-page-container">
+        <div class="product-img-container">
+            <img class="product-img-main" src="/{{item.image}}" alt="">
+            <img class="product-img img-grid1" src="/{{item.image2}}" alt="">
+            <img class="product-img img-grid2" src="/{{item.image3}}" alt="">
+        </div>
+        <div class="product-info-container">
+          <div class="product-info-case">
+            <div class="product-title wide-s">
+              <h3>{{item.title}}</h3>
+            </div>
+            <div class="product-desc">
+                <p class="normal-prod">{{ object.description }}</p>
+            </div>
+          </div>
+          <div class="product-options">
+            <div class="product-options-check container-radio-btn">
+              <input type="radio" name="options" id="option-1" checked>
+              <label class="label-radio-btn" for="option-1"></label>
+            </div>
+            <div class="product-options-check container-radio-btn">
+              <input type="radio" name="options" id="option-2">
+              <label class="label-radio-btn" for="option-2"></label>
+            </div>
+            <div class="product-options-check container-radio-btn">
+              <input type="radio" name="options" id="option-3">
+              <label class="label-radio-btn" for="option-3"></label>
+            </div>
+          </div>
+          <div class="product-price normal-prod">
+            {% if object.discount_price %}
+            <div class="price-del">
+              <del><span>{{ object.price }}</span><span>€</span></del>
+            </div>
+            <div class="price">
+              <span>{{ object.discount_price }}</span><span>€</span>
+            </div>
+            {% else %}
+            <div class="price">
+              <span>{{ object.price }}</span><span>€</span>
+            </div>
+            {% endif %}
+          </div>
+          <div class="product-btn">
+            <a class="btn btn-prod red wide-m rm-links" href="{{ object.get_add_to_cart_url }}">add to cart - {% if object.discount_price %}{{ object.price }}€{% else %}{{ object.price }}€{% endif %}</a>
+          </div>
+        </div>
+      </div>
+  </section>
+</main>
+
+{% endblock content %}
